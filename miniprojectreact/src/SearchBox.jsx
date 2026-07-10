@@ -4,7 +4,7 @@ import "./SearchBox.css";
 
 export default function SearchBox({ updateinfo }) {
     let [city, setCity] = useState("");
-    let [error, setError] = useState("");
+    let [error, setError] = useState(false);
 
     const API_URL = "https://api.openweathermap.org/data/2.5/weather";
     const API_KEY = "c7f300e48db1c30b90fc6be35d5a6589";
@@ -25,8 +25,8 @@ export default function SearchBox({ updateinfo }) {
             };
             console.log(result);
             return result;
-        } catch(err) {
-            setError("No such place in our API");
+        } catch (err) {
+           throw err;
         }
     };
 
@@ -35,11 +35,15 @@ export default function SearchBox({ updateinfo }) {
     };
 
     let handleSubmit = async (evt) => {
-        evt.preventDefault();
-        console.log(city);
-        setCity("");
-        let newinfo = await getWeatherInfo();
-        updateinfo(newinfo);
+        try {
+            evt.preventDefault();
+            console.log(city);
+            setCity("");
+            let newinfo = await getWeatherInfo();
+            updateinfo(newinfo);
+        } catch(err) {
+             setError(true);
+        }
     };
 
     return (
