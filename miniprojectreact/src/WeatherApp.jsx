@@ -1,8 +1,9 @@
-import InfoBox from "./infoBox";
+import { useState } from "react";
+import InfoBox from "./InfoBox";
 import SearchBox from "./SearchBox";
 
 export default function WeatherApp() {
-    const [weatherInfo, setWeatherinfo] = useState ({
+    const [weatherInfo, setWeatherinfo] = useState({
         city: "Delhi",
         feelslike: 25.85,
         temp: 25.05,
@@ -18,9 +19,11 @@ export default function WeatherApp() {
 
     return (
         <div style={{ textAlign: "center" }}>
-            <h2>Weather app </h2>
-            <SearchBox updateInfo={updateInfo}/>
-            <InfoBox info={weatherInfo}/>
+            <h2>Weather app</h2>
+
+            <SearchBox updateInfo={updateInfo} />
+
+            <InfoBox info={weatherInfo} />
         </div>
     );
 }

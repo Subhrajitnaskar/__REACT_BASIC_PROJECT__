@@ -1,8 +1,9 @@
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
+import { useState } from "react";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
 import "./SearchBox.css";
 
-export default function SearchBox({ updateinfo }) {
+export default function SearchBox({ updateInfo }) {
     let [city, setCity] = useState("");
     let [error, setError] = useState(false);
 
@@ -11,22 +12,26 @@ export default function SearchBox({ updateinfo }) {
 
     let getWeatherInfo = async () => {
         try {
-            let response = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
+            let response = await fetch(
+                `${API_URL}?q=${city}&appid=${API_KEY}&units=metric`
+            );
+
             let jsonResponse = await response.json();
-            // console.log(jsonResponse);
+
             let result = {
-                city: city,
+                city: jsonResponse.name,
                 temp: jsonResponse.main.temp,
                 tempMin: jsonResponse.main.temp_min,
-                tempMax: jsonResponse.main.tamp_max,
+                tempMax: jsonResponse.main.temp_max,
                 humidity: jsonResponse.main.humidity,
-                feelsLike: jsonResponse.main.feels_Like,
+                feelslike: jsonResponse.main.feels_like,
                 weather: jsonResponse.weather[0].description,
             };
+
             console.log(result);
             return result;
         } catch (err) {
-           throw err;
+            throw err;
         }
     };
 
@@ -35,33 +40,48 @@ export default function SearchBox({ updateinfo }) {
     };
 
     let handleSubmit = async (evt) => {
+        evt.preventDefault();
+
         try {
-            evt.preventDefault();
             console.log(city);
+
+            let newInfo = await getWeatherInfo();
+
+            updateInfo(newInfo);
+
             setCity("");
-            let newinfo = await getWeatherInfo();
-            updateinfo(newinfo);
-        } catch(err) {
-             setError(true);
+            setError(false);
+        } catch (err) {
+            setError(true);
         }
     };
 
     return (
         <div className="SearchBox">
             {/* <h3>Search for the weather</h3> */}
+
             <form onSubmit={handleSubmit}>
-                <TextField id="City"
+                <TextField
+                    id="City"
                     label="City Name"
                     variant="outlined"
                     required
                     value={city}
                     onChange={handleChange}
                 />
-                <br></br>
-                <br></br>
+
+                <br />
+                <br />
+
                 <Button variant="contained" type="submit">
                     Search
                 </Button>
+
+                {error && (
+                    <p style={{ color: "red" }}>
+                        No such place exists!
+                    </p>
+                )}
             </form>
         </div>
     );

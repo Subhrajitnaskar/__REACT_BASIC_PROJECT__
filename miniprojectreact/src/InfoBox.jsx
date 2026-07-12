@@ -1,3 +1,4 @@
+import Card from '@mui/material/Card';
 // import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
@@ -5,49 +6,87 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import "./InfoBox.css";
 
+import ThunderstormIcon from '@mui/icons-material/Thunderstorm';
+import AcUnitIcon from '@mui/icons-material/AcUnit';
+import SunnyIcon from '@mui/icons-material/Sunny';
 
 export default function InfoBox({ info }) {
-    const INIT_URL =
-        "https://unsplash.com/photos/a-foggy-field-with-yellow-flowers-in-the-foreground-LZlU_DeNsZg";
 
-    let info = {
-        city: "Delhi",
-        feelslike: 25.85,
-        temp: 25.05,
-        tempMin: 25.05,
-        tempMax: 25.05,
-        humidity: 47,
-        weather: "haze",
-    };
+    const HOT_URL =
+        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800";
+
+    const COLD_URL =
+        "https://images.unsplash.com/photo-1517299321609-52687d1bc55a";
+
+    const RAIN_URL =
+        "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0";
 
     return (
         <div className="InfoBox">
-            {/* <h1>WeatherInfo - {infoBox.weather}</h1> */}
+            {/* <h1>WeatherInfo - {info.weather}</h1> */}
+
             <div className="cardContainer">
+
                 <Card sx={{ maxWidth: 345 }}>
+
                     <CardMedia
                         sx={{ height: 140 }}
-                        image={INIT_URL}
-                        title="green iguana"
+                        image={
+                            info.humidity > 80
+                                ? RAIN_URL
+                                : info.temp > 15
+                                    ? HOT_URL
+                                    : COLD_URL
+                        }
+                        title="Weather Image"
                     />
+
                     <CardContent>
+
                         <Typography gutterBottom variant="h5" component="div">
+
                             {info.city}
+
+                            {" "}
+
+                            {info.humidity > 80 ? (
+                                <ThunderstormIcon />
+                            ) : info.temp > 15 ? (
+                                <SunnyIcon />
+                            ) : (
+                                <AcUnitIcon />
+                            )}
+
                         </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            <p>Temperature = {info.temp}&deg;C</p>
-                            <p>Humidity = {info.humidity}</p>
-                            <p>Min Temp = {info.tempMin}&deg;C</p>
-                            <p>Max Temp = {info.tempMax}&deg;C</p>
-                            <p>The weather can be described as <i>{info.weather}</i> and feels like {info.feelslike}&deg;C</p>
+
+                        <Typography
+                            component="div"
+                            variant="body2"
+                            sx={{ color: "text.secondary" }}
+                        >
+                            <div>Temperature = {info.temp}&deg;C</div>
+                            <div>Humidity = {info.humidity}%</div>
+                            <div>Min Temp = {info.tempMin}&deg;C</div>
+                            <div>Max Temp = {info.tempMax}&deg;C</div>
+                            <div>
+                                The weather can be described as <i>{info.weather}</i> and feels like{" "}
+                                {info.feelslike}&deg;C
+                            </div>
                         </Typography>
+
                     </CardContent>
-                    {/* <CardActions>
-                    <Button size="small">Share</Button>
-                    <Button size="small">Learn More</Button>
-                </CardActions> */}
+
+                    {/*
+                    <CardActions>
+                        <Button size="small">Share</Button>
+                        <Button size="small">Learn More</Button>
+                    </CardActions>
+                    */}
+
                 </Card>
-            </ div>
+
+            </div>
+
         </div>
     );
 }
